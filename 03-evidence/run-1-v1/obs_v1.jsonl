@@ -1,0 +1,66 @@
+{"id":"TC-AUTH-01","actual":"HTTP 302 → http:\/\/localhost; akun tersimpan role=customer; password di-hash=ya; otomatis login=ya"}
+{"id":"TC-AUTH-02","actual":"HTTP 302 → http:\/\/localhost error=email; akun dengan email tsb=1"}
+{"id":"TC-AUTH-03","actual":"HTTP 302 → http:\/\/localhost error=password; akun terbentuk=tidak"}
+{"id":"TC-AUTH-04","actual":"HTTP 302 → http:\/\/localhost error=phone; akun terbentuk=tidak"}
+{"id":"TC-AUTH-05","actual":"HTTP 302 → http:\/\/localhost; status login=terautentikasi"}
+{"id":"TC-AUTH-06","actual":"HTTP 302 → http:\/\/localhost error=email; status login=guest"}
+{"id":"TC-AUTH-07","actual":"HTTP 302 → http:\/\/localhost; status login=guest"}
+{"id":"TC-AUTH-08","actual":"\/cart→302; \/bookings→302; \/bookings\/create→302; \/profile→302 (semua redirect ke login=ya)"}
+{"id":"TC-AUTH-09","actual":"HTTP 403; customer membuka \/admin\/dashboard"}
+{"id":"TC-AUTH-10","actual":"HTTP 302 → http:\/\/localhost\/admin\/dashboard; login role admin"}
+{"id":"TC-AUTH-11","actual":"HTTP 302 → http:\/\/localhost error=email; percobaan ke-6 (password benar) ditolak; pesan=\"Too many login attempts. Please try again in 60 seconds.\""}
+{"id":"TC-AUTH-12","actual":"registrasi dengan parameter role=admin → role tersimpan=customer"}
+{"id":"TC-BKG-01","actual":"HTTP 302 → http:\/\/localhost\/services; form booking dengan keranjang kosong; pesan=\"Keranjang kosong! Silakan tambah layanan terlebih dahulu.\""}
+{"id":"TC-BKG-02","actual":"HTTP 200; layanan tampil=ya; total 160.000 tampil=ya"}
+{"id":"TC-BKG-03","actual":"HTTP 302 → http:\/\/localhost\/bookings\/1; booking=1 (status=pending, total=300000, kode=BK20261127052046550); order item=1; keranjang session=dikosongkan"}
+{"id":"TC-BKG-04","actual":"total=350000 (diharapkan 350000); order item=2; subtotal=[200000, 150000]"}
+{"id":"TC-BKG-05","actual":"kode booking=BK20261127052046732"}
+{"id":"TC-BKG-06","actual":"HTTP 302 → http:\/\/localhost error=booking_date; tanggal kemarin; booking tersimpan=0"}
+{"id":"TC-BKG-07","actual":"batas alamat min 10 karakter: 5 karakter→ditolak, 12 karakter→diterima, 10 karakter→diterima, 9 karakter→ditolak"}
+{"id":"TC-BKG-08","actual":"HTTP 302 → http:\/\/localhost error=phone; telepon 4 digit; booking tersimpan=0"}
+{"id":"TC-BKG-09","actual":"HTTP 302 → http:\/\/localhost error=booking_date|booking_time|address|phone; form kosong; booking tersimpan=0"}
+{"id":"TC-BKG-10","actual":"HTTP 302 → http:\/\/localhost error=notes; catatan 501 karakter; booking tersimpan=0"}
+{"id":"TC-BKG-11","actual":"HTTP 302 → http:\/\/localhost\/services; submit dengan keranjang kosong; booking tersimpan=0"}
+{"id":"TC-BKG-12","actual":"HTTP 302 → http:\/\/localhost\/bookings\/1; jam=\"bukan-jam\"; booking tersimpan=1 (booking_time=bukan-jam)"}
+{"id":"TC-STS-01","actual":"HTTP 200; kode milik A tampil=ya; kode milik B tampil=tidak"}
+{"id":"TC-STS-02","actual":"HTTP 200; kode tampil=ya; layanan tampil=ya; label \"Dikonfirmasi\" tampil=tidak"}
+{"id":"TC-STS-03","actual":"HTTP 404; pelanggan A membuka booking milik B"}
+{"id":"TC-STS-04","actual":"HTTP 302 → http:\/\/localhost; status setelah batal=cancelled"}
+{"id":"TC-STS-05","actual":"status setelah batal dari confirmed=cancelled"}
+{"id":"TC-STS-06","actual":"process→process; completed→completed setelah klik batal"}
+{"id":"TC-STS-07","actual":"HTTP 404; A membatalkan booking B; status B=pending"}
+{"id":"TC-STS-08","actual":"pending→Menunggu Konfirmasi; confirmed→Dikonfirmasi; process→Sedang Diproses; completed→Selesai; cancelled→Dibatalkan"}
+{"id":"TC-STS-09","actual":"HTTP 200; alamat tampil=tidak; total tampil=tidak; jam layanan tampil=tidak"}
+{"id":"TC-STS-10","actual":"tombol pembatalan di halaman detail=tidak ada (route server POST \/bookings\/{id}\/cancel sudah ada)"}
+{"id":"TC-SRV-01","actual":"HTTP 200; kategori tampil=ya; layanan tampil=ya"}
+{"id":"TC-SRV-02","actual":"HTTP 200; aktif tampil=ya; nonaktif tampil=tidak"}
+{"id":"TC-SRV-03","actual":"HTTP 200; Plumbing tampil=ya; Cleaning tampil=tidak"}
+{"id":"TC-SRV-04","actual":"HTTP 200; Cuci Sofa tampil=ya; Deep Cleaning tampil=tidak"}
+{"id":"TC-SRV-05","actual":"HTTP 200; halaman tetap tampil tanpa error"}
+{"id":"TC-SRV-06","actual":"HTTP 200; nama tampil=ya; harga 85.000 tampil=ya"}
+{"id":"TC-SRV-07","actual":"layanan nonaktif → HTTP 404; ID tidak ada → HTTP 404"}
+{"id":"TC-CART-01","actual":"HTTP 302 → http:\/\/localhost\/cart; quantity di keranjang=2, harga=150000"}
+{"id":"TC-CART-02","actual":"tambah 1 lalu 3 → baris=1, quantity=4"}
+{"id":"TC-CART-03","actual":"analisis nilai batas: qty=0→ditolak, qty=1→diterima, qty=10→diterima, qty=11→ditolak"}
+{"id":"TC-CART-04","actual":"HTTP 302 → http:\/\/localhost error=service_id; keranjang terisi=tidak"}
+{"id":"TC-CART-05","actual":"quantity setelah ubah 1→5 = 5"}
+{"id":"TC-CART-06","actual":"item tersisa=0"}
+{"id":"TC-CART-07","actual":"keranjang ada setelah dikosongkan=tidak"}
+{"id":"TC-CART-08","actual":"HTTP 200; 2×100.000 + 3×50.000; total 350.000 tampil=ya"}
+{"id":"TC-CART-09","actual":"HTTP 302 → http:\/\/localhost\/cart; layanan nonaktif masuk keranjang=ya (diterima)"}
+{"id":"TC-CART-10","actual":"HTTP 500; POST \/cart\/fix (diharapkan redirect ke keranjang)"}
+{"id":"TC-CART-11","actual":"HTTP 500; GET \/cart\/debug (diharapkan bukan error server)"}
+{"id":"TC-TST-01","actual":"HTTP 302 → http:\/\/localhost\/testimonials; tersimpan=1; tampil di halaman=ya"}
+{"id":"TC-TST-02","actual":"analisis nilai batas: rating=0→ditolak, rating=1→diterima, rating=5→diterima, rating=6→ditolak"}
+{"id":"TC-TST-03","actual":"HTTP 302 → http:\/\/localhost error=comment; komentar 5 karakter; tersimpan=0"}
+{"id":"TC-TST-04","actual":"tag script mentah di HTML=tidak (di-escape)"}
+{"id":"TC-TST-05","actual":"HTTP 302 → http:\/\/localhost\/testimonials; pengunjung tanpa login mengirim testimoni; tersimpan=1 (is_approved=1)"}
+{"id":"TC-CTC-01","actual":"HTTP 302 → http:\/\/localhost; tersimpan=1 (status=unread)"}
+{"id":"TC-CTC-02","actual":"HTTP 302 → http:\/\/localhost error=email; email tidak valid; tersimpan=0"}
+{"id":"TC-CTC-03","actual":"\/→200; \/about→200; \/contact→200; \/faq→200; \/services→200; \/testimonials→200; \/login→200; \/register→200"}
+{"id":"TC-PRF-01","actual":"HTTP 302 → http:\/\/localhost\/profile; nama=Baru, email=baru@example.com"}
+{"id":"TC-PRF-02","actual":"HTTP 302 → http:\/\/localhost error=email; email duplikat; email akun tetap=saya@example.com"}
+{"id":"TC-PRF-03","actual":"HTTP 302 → http:\/\/localhost\/profile; password baru berlaku=ya"}
+{"id":"TC-PRF-04","actual":"HTTP 302 → http:\/\/localhost; password lama salah; password lama tetap berlaku=ya"}
+{"id":"TC-PRF-05","actual":"password 6 karakter pada menu profil=DITERIMA (registrasi mensyaratkan minimal 8)"}
+{"id":"TC-E2E-01","actual":"register→katalog→detail→keranjang→booking→detail→riwayat→batal: booking=1, kode di riwayat=ya, status akhir=cancelled"}

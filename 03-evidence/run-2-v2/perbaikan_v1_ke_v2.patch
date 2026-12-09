@@ -1,0 +1,239 @@
+diff --git a/src/.env.production.example b/src/.env.production.example
+new file mode 100644
+index 0000000..ca75cc3
+--- /dev/null
++++ b/src/.env.production.example
+@@ -0,0 +1,13 @@
++# Contoh konfigurasi untuk go-live (src/.env.production.example)
++APP_NAME=HomeService
++APP_ENV=production
++APP_DEBUG=false
++APP_URL=https://alamat-domain-anda.example
++SESSION_SECURE_COOKIE=true
++DB_CONNECTION=mysql
++DB_HOST=127.0.0.1
++DB_PORT=3306
++DB_DATABASE=homeservice
++DB_USERNAME=...user_khusus_aplikasi
++DB_PASSWORD=..._password
++LOG_LEVEL=warning
+diff --git a/src/app/Http/Controllers/BookingController.php b/src/app/Http/Controllers/BookingController.php
+index faf0c2e..39d13cf 100644
+--- a/src/app/Http/Controllers/BookingController.php
++++ b/src/app/Http/Controllers/BookingController.php
+@@ -53,7 +53,7 @@ public function store(Request $request)
+     {
+         $request->validate([
+             'booking_date' => 'required|date|after_or_equal:today',
+-            'booking_time' => 'required',
++            'booking_time' => 'required|date_format:H:i',
+             'address'      => 'required|string|min:10',
+             'phone'        => 'required|string|min:10',
+             'notes'        => 'nullable|string|max:500',
+diff --git a/src/app/Http/Controllers/CartController.php b/src/app/Http/Controllers/CartController.php
+index f95917b..83e8971 100644
+--- a/src/app/Http/Controllers/CartController.php
++++ b/src/app/Http/Controllers/CartController.php
+@@ -4,6 +4,7 @@
+ 
+ use App\Models\Service;
+ use Illuminate\Http\Request;
++use Illuminate\Validation\Rule;
+ 
+ class CartController extends Controller
+ {
+@@ -28,7 +29,7 @@ public function index()
+     public function add(Request $request)
+     {
+         $request->validate([
+-            'service_id' => 'required|exists:services,id',
++            'service_id' => ['required', Rule::exists('services', 'id')->where('is_active', true)],
+             'quantity'   => 'required|integer|min:1|max:10'
+         ]);
+ 
+diff --git a/src/app/Http/Controllers/ProfileController.php b/src/app/Http/Controllers/ProfileController.php
+index e28ed46..1519cfd 100644
+--- a/src/app/Http/Controllers/ProfileController.php
++++ b/src/app/Http/Controllers/ProfileController.php
+@@ -5,6 +5,7 @@
+ use Illuminate\Http\Request;
+ use Illuminate\Support\Facades\Hash;
+ use Illuminate\Support\Facades\Auth;
++use Illuminate\Validation\Rules\Password;
+ 
+ class ProfileController extends Controller
+ {
+@@ -34,7 +35,7 @@ public function updatePassword(Request $request)
+     {
+         $request->validate([
+             'current_password' => 'required',
+-            'password' => 'required|min:6|confirmed',
++            'password' => ['required', 'confirmed', Password::defaults()],
+         ]);
+ 
+         $user = Auth::user();
+diff --git a/src/app/Http/Kernel.php b/src/app/Http/Kernel.php
+index bfe3685..9bf0dd2 100644
+--- a/src/app/Http/Kernel.php
++++ b/src/app/Http/Kernel.php
+@@ -16,6 +16,7 @@ class Kernel extends HttpKernel
+     protected $middleware = [
+         // \App\Http\Middleware\TrustHosts::class,
+         \App\Http\Middleware\TrustProxies::class,
++        \App\Http\Middleware\SecurityHeaders::class,
+         \Illuminate\Http\Middleware\HandleCors::class,
+         \App\Http\Middleware\PreventRequestsDuringMaintenance::class,
+         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
+diff --git a/src/app/Http/Middleware/SecurityHeaders.php b/src/app/Http/Middleware/SecurityHeaders.php
+new file mode 100644
+index 0000000..7a673d8
+--- /dev/null
++++ b/src/app/Http/Middleware/SecurityHeaders.php
+@@ -0,0 +1,19 @@
++<?php
++
++namespace App\Http\Middleware;
++
++use Closure;
++use Illuminate\Http\Request;
++use Symfony\Component\HttpFoundation\Response;
++
++class SecurityHeaders
++{
++    public function handle(Request $request, Closure $next): Response
++    {
++        $response = $next($request);
++        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
++        $response->headers->set('X-Content-Type-Options', 'nosniff');
++        $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
++        return $response;
++    }
++}
+diff --git a/src/resources/views/bookings/show.blade.php b/src/resources/views/bookings/show.blade.php
+index badcf85..4183d62 100644
+--- a/src/resources/views/bookings/show.blade.php
++++ b/src/resources/views/bookings/show.blade.php
+@@ -4,19 +4,96 @@
+ 
+ @section('content')
+ <div class="container py-4">
+-    <h2>Detail Booking</h2>
++    <nav aria-label="breadcrumb">
++        <ol class="breadcrumb">
++            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
++            <li class="breadcrumb-item"><a href="{{ route('bookings.index') }}">Riwayat Booking</a></li>
++            <li class="breadcrumb-item active" aria-current="page">Detail</li>
++        </ol>
++    </nav>
+ 
+-    <p>Kode Booking: {{ $booking->booking_code }}</p>
+-    <p>Status: {{ $booking->status }}</p>
+-    <p>Tanggal Booking: {{ $booking->created_at->format('d-m-Y H:i') }}</p>
++    @if(session('success'))
++        <div class="alert alert-success">{{ session('success') }}</div>
++    @endif
++    @if(session('error'))
++        <div class="alert alert-danger">{{ session('error') }}</div>
++    @endif
+ 
+-    <h4>Order Items</h4>
+-    <ul>
+-        @foreach($booking->orderItems as $item)
+-            <li>{{ $item->service->name }} x {{ $item->quantity }}</li>
+-        @endforeach
+-    </ul>
++    <div class="card shadow-sm mb-4">
++        <div class="card-body">
++            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
++                <div>
++                    <h2 class="h4 mb-1">Detail Booking</h2>
++                    <p class="text-muted mb-0">Kode Booking: <strong>{{ $booking->booking_code }}</strong></p>
++                </div>
++                <span class="badge bg-{{ $booking->status_color }} fs-6">{{ $booking->status_label }}</span>
++            </div>
+ 
+-    <a href="{{ route('home') }}" class="btn btn-primary">Kembali</a>
++            <dl class="row mb-0">
++                <dt class="col-sm-4">Jadwal Layanan</dt>
++                <dd class="col-sm-8">{{ $booking->booking_date->format('d M Y') }}, pukul {{ \Illuminate\Support\Str::substr($booking->booking_time, 0, 5) }}</dd>
++
++                <dt class="col-sm-4">Alamat</dt>
++                <dd class="col-sm-8">{{ $booking->address }}</dd>
++
++                <dt class="col-sm-4">Nomor Telepon</dt>
++                <dd class="col-sm-8">{{ $booking->phone }}</dd>
++
++                @if($booking->notes)
++                <dt class="col-sm-4">Catatan</dt>
++                <dd class="col-sm-8">{{ $booking->notes }}</dd>
++                @endif
++
++                <dt class="col-sm-4">Dibuat pada</dt>
++                <dd class="col-sm-8">{{ $booking->created_at->format('d-m-Y H:i') }}</dd>
++            </dl>
++        </div>
++    </div>
++
++    <div class="card shadow-sm mb-4">
++        <div class="card-body">
++            <h4 class="h5 mb-3">Layanan yang Dipesan</h4>
++            <div class="table-responsive">
++                <table class="table align-middle mb-0">
++                    <thead>
++                        <tr>
++                            <th>Layanan</th>
++                            <th class="text-center">Jumlah</th>
++                            <th class="text-end">Harga</th>
++                            <th class="text-end">Subtotal</th>
++                        </tr>
++                    </thead>
++                    <tbody>
++                        @foreach($booking->orderItems as $item)
++                        <tr>
++                            <td>{{ optional($item->service)->name ?? 'Layanan tidak tersedia' }}</td>
++                            <td class="text-center">{{ $item->quantity }}</td>
++                            <td class="text-end">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
++                            <td class="text-end">Rp {{ number_format($item->subtotal, 0, ',', '.') }}</td>
++                        </tr>
++                        @endforeach
++                    </tbody>
++                    <tfoot>
++                        <tr>
++                            <th colspan="3" class="text-end">Total</th>
++                            <th class="text-end text-primary">Rp {{ number_format($booking->total_price, 0, ',', '.') }}</th>
++                        </tr>
++                    </tfoot>
++                </table>
++            </div>
++        </div>
++    </div>
++
++    <div class="d-flex gap-2">
++        <a href="{{ route('bookings.index') }}" class="btn btn-primary">Kembali ke Riwayat</a>
++
++        @if(in_array($booking->status, ['pending', 'confirmed']))
++            <form action="{{ route('bookings.cancel', $booking->id) }}" method="POST"
++                  onsubmit="return confirm('Yakin ingin membatalkan booking ini?');">
++                @csrf
++                <button type="submit" class="btn btn-outline-danger">Batalkan Booking</button>
++            </form>
++        @endif
++    </div>
+ </div>
+ @endsection
+diff --git a/src/routes/web.php b/src/routes/web.php
+index 4fece1e..23205d2 100644
+--- a/src/routes/web.php
++++ b/src/routes/web.php
+@@ -68,9 +68,8 @@
+     Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
+     Route::post('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
+     
+-    // Route baru untuk fix cart
+-    Route::post('/cart/fix', [CartController::class, 'fixCart'])->name('cart.fix');
+-    Route::get('/cart/debug', [CartController::class, 'debugCart'])->name('cart.debug');
++    // Perbaiki keranjang (rute debug dihapus: method debugCart tidak ada)
++    Route::post('/cart/fix', [CartController::class, 'fix'])->name('cart.fix');
+ });
+ 
+ // Booking Routes

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="66" assertions="136" errors="0" failures="1" skipped="0" time="11.376316">
+    <testsuite name="Tests\Feature\HomeServe\AuthTest" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" tests="12" assertions="30" errors="0" failures="0" skipped="0" time="3.180492">
+      <testcase name="test_TC_AUTH_01" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="16" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="4" time="0.361708"/>
+      <testcase name="test_TC_AUTH_02" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="23" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="3" time="0.131296"/>
+      <testcase name="test_TC_AUTH_03" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="30" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="2" time="0.129066"/>
+      <testcase name="test_TC_AUTH_04" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="37" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="2" time="0.131818"/>
+      <testcase name="test_TC_AUTH_05" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="44" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="5" time="0.145447"/>
+      <testcase name="test_TC_AUTH_06" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="51" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="3" time="0.334331"/>
+      <testcase name="test_TC_AUTH_07" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="58" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="3" time="0.139049"/>
+      <testcase name="test_TC_AUTH_08" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="65" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="1" time="0.175438"/>
+      <testcase name="test_TC_AUTH_09" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="73" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="1" time="0.148110"/>
+      <testcase name="test_TC_AUTH_10" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="79" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="2" time="0.138578"/>
+      <testcase name="test_TC_AUTH_11" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="85" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="3" time="1.175300"/>
+      <testcase name="test_TC_AUTH_12" file="/home/v2/tests/Feature/HomeServe/AuthTest.php" line="94" class="Tests\Feature\HomeServe\AuthTest" classname="Tests.Feature.HomeServe.AuthTest" assertions="1" time="0.170351"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\HomeServe\BookingStatusTest" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" tests="22" assertions="47" errors="0" failures="0" skipped="0" time="3.251236">
+      <testcase name="test_TC_BKG_01" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="10" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="3" time="0.133721"/>
+      <testcase name="test_TC_BKG_02" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="16" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="2" time="0.156117"/>
+      <testcase name="test_TC_BKG_03" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="22" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="5" time="0.242679"/>
+      <testcase name="test_TC_BKG_04" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="29" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="2" time="0.179140"/>
+      <testcase name="test_TC_BKG_05" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="38" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="1" time="0.144857"/>
+      <testcase name="test_TC_BKG_06" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="44" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="3" time="0.138806"/>
+      <testcase name="test_TC_BKG_07" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="50" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="1" time="0.170740"/>
+      <testcase name="test_TC_BKG_08" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="60" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="2" time="0.135803"/>
+      <testcase name="test_TC_BKG_09" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="66" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="5" time="0.133896"/>
+      <testcase name="test_TC_BKG_10" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="72" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="2" time="0.134315"/>
+      <testcase name="test_TC_BKG_11" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="78" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="3" time="0.131856"/>
+      <testcase name="test_TC_BKG_12" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="84" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="2" time="0.134265"/>
+      <testcase name="test_TC_STS_01" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="90" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="2" time="0.139988"/>
+      <testcase name="test_TC_STS_02" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="96" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="4" time="0.150853"/>
+      <testcase name="test_TC_STS_03" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="104" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="1" time="0.141852"/>
+      <testcase name="test_TC_STS_04" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="110" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="1" time="0.137850"/>
+      <testcase name="test_TC_STS_05" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="116" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="1" time="0.140651"/>
+      <testcase name="test_TC_STS_06" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="122" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="2" time="0.138805"/>
+      <testcase name="test_TC_STS_07" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="130" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="2" time="0.138343"/>
+      <testcase name="test_TC_STS_08" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="136" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="1" time="0.135192"/>
+      <testcase name="test_TC_STS_09" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="143" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="1" time="0.148650"/>
+      <testcase name="test_TC_STS_10" file="/home/v2/tests/Feature/HomeServe/BookingStatusTest.php" line="151" class="Tests\Feature\HomeServe\BookingStatusTest" classname="Tests.Feature.HomeServe.BookingStatusTest" assertions="1" time="0.142857"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\HomeServe\CatalogCartTest" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" tests="18" assertions="33" errors="0" failures="0" skipped="0" time="2.631145">
+      <testcase name="test_TC_SRV_01" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="7" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="3" time="0.142268"/>
+      <testcase name="test_TC_SRV_02" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="14" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="3" time="0.145834"/>
+      <testcase name="test_TC_SRV_03" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="21" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="2" time="0.142376"/>
+      <testcase name="test_TC_SRV_04" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="28" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="2" time="0.156440"/>
+      <testcase name="test_TC_SRV_05" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="35" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="2" time="0.138310"/>
+      <testcase name="test_TC_SRV_06" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="41" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="3" time="0.161102"/>
+      <testcase name="test_TC_SRV_07" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="48" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="2" time="0.141992"/>
+      <testcase name="test_TC_CART_01" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="55" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="3" time="0.139063"/>
+      <testcase name="test_TC_CART_02" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="62" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="2" time="0.144650"/>
+      <testcase name="test_TC_CART_03" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="70" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="1" time="0.156864"/>
+      <testcase name="test_TC_CART_04" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="80" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="2" time="0.133075"/>
+      <testcase name="test_TC_CART_05" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="86" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="1" time="0.134140"/>
+      <testcase name="test_TC_CART_06" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="92" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="1" time="0.190644"/>
+      <testcase name="test_TC_CART_07" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="98" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="1" time="0.156146"/>
+      <testcase name="test_TC_CART_08" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="104" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="2" time="0.140749"/>
+      <testcase name="test_TC_CART_09" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="111" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="1" time="0.138536"/>
+      <testcase name="test_TC_CART_10" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="118" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="1" time="0.134252"/>
+      <testcase name="test_TC_CART_11" file="/home/v2/tests/Feature/HomeServe/CatalogCartTest.php" line="124" class="Tests\Feature\HomeServe\CatalogCartTest" classname="Tests.Feature.HomeServe.CatalogCartTest" assertions="1" time="0.134704"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\HomeServe\MiscTest" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" tests="14" assertions="26" errors="0" failures="1" skipped="0" time="2.313443">
+      <testcase name="test_TC_TST_01" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="17" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="3" time="0.150210"/>
+      <testcase name="test_TC_TST_02" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="23" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="1" time="0.161284"/>
+      <testcase name="test_TC_TST_03" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="30" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="2" time="0.136079"/>
+      <testcase name="test_TC_TST_04" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="36" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="1" time="0.142178"/>
+      <testcase name="test_TC_TST_05" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="42" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="2" time="0.161039">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\HomeServe\MiscTest::test_TC_TST_05
+Testimoni tanpa login diterima dan langsung dipublikasikan.
+Failed asserting that 1 is identical to 0.
+
+/home/v2/tests/Feature/HomeServe/MiscTest.php:46</failure>
+      </testcase>
+      <testcase name="test_TC_CTC_01" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="49" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="2" time="0.154134"/>
+      <testcase name="test_TC_CTC_02" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="55" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="2" time="0.229525"/>
+      <testcase name="test_TC_CTC_03" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="61" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="1" time="0.263358"/>
+      <testcase name="test_TC_PRF_01" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="68" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="1" time="0.134081"/>
+      <testcase name="test_TC_PRF_02" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="74" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="2" time="0.143629"/>
+      <testcase name="test_TC_PRF_03" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="80" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="1" time="0.160271"/>
+      <testcase name="test_TC_PRF_04" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="86" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="1" time="0.137715"/>
+      <testcase name="test_TC_PRF_05" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="92" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="1" time="0.133946"/>
+      <testcase name="test_TC_E2E_01" file="/home/v2/tests/Feature/HomeServe/MiscTest.php" line="98" class="Tests\Feature\HomeServe\MiscTest" classname="Tests.Feature.HomeServe.MiscTest" assertions="6" time="0.205995"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,59 @@
+{
+  "tag": "v2",
+  "base": "http://127.0.0.1:8000",
+  "n_per_endpoint": 100,
+  "started": "2026-11-27T05:18:29.856Z",
+  "endpoints": {
+    "/": {
+      "avg_ms": 25.5,
+      "p95_ms": 36.1,
+      "max_ms": 38.9,
+      "errors": 0
+    },
+    "/services": {
+      "avg_ms": 24.4,
+      "p95_ms": 27.7,
+      "max_ms": 37.2,
+      "errors": 0
+    },
+    "/services?category_id=2": {
+      "avg_ms": 23.1,
+      "p95_ms": 27.4,
+      "max_ms": 31.3,
+      "errors": 0
+    },
+    "/services/4": {
+      "avg_ms": 22.2,
+      "p95_ms": 24.7,
+      "max_ms": 33.9,
+      "errors": 0
+    },
+    "/login": {
+      "avg_ms": 19.4,
+      "p95_ms": 22.7,
+      "max_ms": 31.1,
+      "errors": 0
+    },
+    "/testimonials": {
+      "avg_ms": 22.5,
+      "p95_ms": 30.8,
+      "max_ms": 37.3,
+      "errors": 0
+    },
+    "/faq": {
+      "avg_ms": 18.4,
+      "p95_ms": 19.4,
+      "max_ms": 24.6,
+      "errors": 0
+    }
+  },
+  "overall": {
+    "requests": 700,
+    "avg_ms": 22.2,
+    "p95_ms": 28.9,
+    "max_ms": 38.9,
+    "error_rate_pct": 0,
+    "success_rate_pct": 100
+  },
+  "finished": "2026-11-27T05:18:46.306Z"
+}

@@ -1,0 +1,11 @@
+c3791da | 2026-11-29 | chore: skrip uji memakai jalur relatif (HASIL_DIR, NM_DIR) agar dapat diulang di mesin lain
+a8b2c0d | 2026-11-29 | docs: laporan akhir, test case, defect log, KPI, evidence, refleksi, README
+ccda573 | 2026-11-28 | fix(D-10): sediakan .env.production.example (APP_DEBUG=false, APP_ENV=production)
+0beccd4 | 2026-11-28 | fix(D-08): tambah middleware SecurityHeaders (X-Frame-Options, X-Content-Type-Options, Referrer-Policy)
+dd05c23 | 2026-11-28 | fix(D-07): kebijakan password ubah-password sama dengan registrasi (Password::defaults)
+41750e4 | 2026-11-28 | fix(D-04,D-05,D-06): halaman detail booking memuat jadwal/alamat/total, label status, pesan sukses, dan tombol batalkan
+edcf2cc | 2026-11-28 | fix(D-03): validasi format jam booking (date_format:H:i)
+04ef898 | 2026-11-28 | fix(D-02): keranjang hanya menerima layanan aktif (Rule::exists is_active)
+5c30cee | 2026-11-28 | fix(D-01): arahkan /cart/fix ke method fix() dan hapus rute /cart/debug tanpa method
+4c05b70 | 2026-11-28 | test: tambah suite pengujian PHPUnit (66 TC) dan skrip uji HTTP/browser (kinerja, keamanan, usability, acceptance)
+8d43446 | 2026-11-28 | v1.0.0 baseline: kode HomeServe yang diuji (tanpa perubahan)

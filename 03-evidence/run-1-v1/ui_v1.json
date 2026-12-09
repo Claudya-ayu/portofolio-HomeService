@@ -1,0 +1,55 @@
+{
+  "tag": "v1",
+  "base": "http://127.0.0.1:8001",
+  "run": "2026-11-27T05:19:45.706Z",
+  "results": [
+    {
+      "id": "TC-USA-01",
+      "name": "Jumlah klik dari daftar layanan sampai booking terkirim ≤ 6",
+      "pass": true,
+      "actual": "4 klik (pilih layanan, tambah ke keranjang, lanjut booking, kirim)"
+    },
+    {
+      "id": "TC-USA-05",
+      "name": "Umpan balik sukses tampil setelah menambah ke keranjang dan setelah booking",
+      "pass": false,
+      "actual": "keranjang: \"Layanan berhasil ditambahkan ke keranjang!\"; booking: \"\""
+    },
+    {
+      "id": "TC-UAT-01",
+      "name": "AC-01 Pelanggan memesan layanan sampai muncul kode booking dan status \"Menunggu Konfirmasi\"",
+      "pass": false,
+      "actual": "kode=BK20261127051932643; label status \"Menunggu Konfirmasi\" tidak tampil (halaman menampilkan status mentah)"
+    },
+    {
+      "id": "TC-UAT-02",
+      "name": "AC-02 Pelanggan membatalkan booking pending dari halaman detail",
+      "pass": false,
+      "actual": "tombol \"Batalkan\" tidak ditemukan pada halaman detail booking"
+    },
+    {
+      "id": "TC-UAT-03",
+      "name": "AC-03 Pelanggan tidak dapat melihat booking milik pelanggan lain",
+      "pass": true,
+      "actual": "HTTP 404; alamat milik pelanggan lain tidak tampil"
+    },
+    {
+      "id": "TC-USA-02",
+      "name": "Pesan kesalahan validasi tampil di halaman form booking",
+      "pass": true,
+      "actual": "5 pesan tampil, contoh: \"The booking date field is required.\nThe address field must be at least\""
+    },
+    {
+      "id": "TC-USA-03",
+      "name": "Tampilan 375 px tanpa gulir horizontal pada 5 halaman utama",
+      "pass": true,
+      "actual": "/: 375/375px; /services: 375/375px; /cart: 375/375px; /bookings/create: 375/375px; /bookings: 375/375px"
+    },
+    {
+      "id": "TC-USA-04",
+      "name": "Setiap kolom isian memiliki label",
+      "pass": false,
+      "actual": "/login: semua berlabel; /register: semua berlabel; /bookings/create: 5 tanpa label (booking_date,booking_time,address,phone,notes)"
+    }
+  ]
+}

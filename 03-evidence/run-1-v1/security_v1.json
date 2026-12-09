@@ -1,0 +1,37 @@
+{
+  "tag": "v1",
+  "base": "http://127.0.0.1:8001",
+  "run": "2026-11-27T05:18:46.736Z",
+  "results": [
+    {
+      "id": "TC-SEC-01",
+      "name": "Injeksi SQL pada pencarian layanan",
+      "pass": true,
+      "actual": "\"' OR '1'='1\"→HTTP 200; \"%' OR 1=1 --\"→HTTP 200; \"'; DROP TABLE services; --\"→HTTP 200; halaman layanan setelah serangan HTTP 200"
+    },
+    {
+      "id": "TC-SEC-02",
+      "name": "POST login tanpa token CSRF ditolak",
+      "pass": true,
+      "actual": "HTTP 419 (diharapkan 419)"
+    },
+    {
+      "id": "TC-SEC-03",
+      "name": "Cookie sesi memakai HttpOnly dan SameSite",
+      "pass": true,
+      "actual": "homeservice_session=<disembunyikan>; expires=Fri, 27 Nov 2026 07:18:46 GMT; Max-Age=7200; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "TC-SEC-04",
+      "name": "Header keamanan HTTP (X-Frame-Options, X-Content-Type-Options)",
+      "pass": false,
+      "actual": "X-Frame-Options=tidak ada; X-Content-Type-Options=tidak ada"
+    },
+    {
+      "id": "TC-SEC-05",
+      "name": "Mode debug nonaktif pada lingkungan rilis",
+      "pass": false,
+      "actual": "APP_DEBUG=true; APP_ENV=local"
+    }
+  ]
+}
